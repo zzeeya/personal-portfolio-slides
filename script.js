@@ -8,55 +8,55 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 // as the canvas. AI Movie uses the two new Figma exports (Frame 32 and Frame 33).
 const projectImages = {
   about: [],
-  internship1: ['frame8.png', 'frame9.png', 'frame24.png', 'frame25.png'],
+  internship1: ['frame8.png', 'frame9.png', 'frame25.png', 'frame24.png'],
   layout: ['frame26.png', 'frame27.png', 'frame28.png', 'frame29.png'],
   internship2: ['frame31.png'],
-  brand: ['frame30.png'],
+  ui: ['frame30.png'],
   aiMovie: ['frame32.png', 'frame33.png']
 };
 const projectNavTop = {
   // Updated from the current Figma frame geometry (thumbnail strip begins
   // at the Div Bottom y-position in each export).
-  frame8: 11.51, frame9: 13.19, frame24: 13.01, frame25: 13.01,
+  frame8: 11.51849, frame9: 13.19655, frame24: 13.01796, frame25: 13.97352,
   // Re-synced from the latest Figma Frame 26–29 canvas: Div 1 + Div Bottom
   // gives the actual strip y-position for each differently sized page.
   frame26: 34.67, frame27: 34.58, frame28: 19.97, frame29: 26.57,
-  frame31: 19.75, frame30: 16.95,
+  frame31: 19.75, frame30: 10.9,
   // Frame 32/33 values are derived from the Figma Div 1 + Div Bottom bounds.
   frame32: 31.0449, frame33: 18.0972
 };
 const projectNavHeight = {
-  frame8: 2.95, frame9: 3.30, frame24: 3.34, frame25: 3.34,
+  frame8: 2.96704, frame9: 3.39930, frame24: 3.35329, frame25: 3.59943,
   frame26: 6.23, frame27: 6.06, frame28: 3.59, frame29: 4.87,
-  frame31: 3.25, frame30: 3.25,
+  frame31: 3.25, frame30: 2.5,
   frame32: 6.0450, frame33: 4.3067
 };
 const projectNavLeft = {
   // Frame 8/9/24/25 use Div 1 x=163 in the current Figma file.
-  frame8:  [8.42, 24.00, 37.18, 50.37, 63.55, 76.73],
-  frame9:  [8.42, 21.55, 36.78, 49.96, 63.15, 76.34],
-  frame24: [8.42, 21.55, 34.67, 50.25, 63.73, 76.76],
-  frame25: [8.42, 21.55, 34.67, 47.66, 63.73, 76.76],
+  frame8: [8.41942, 24.07025, 37.24174, 50.41322, 63.58471, 76.75620],
+  frame9: [8.41942, 21.59091, 37.24174, 50.41322, 63.58471, 76.75620],
+  frame24: [8.41942, 21.59091, 34.76240, 47.93388, 63.58471, 76.75620],
+  frame25: [8.41942, 21.59091, 34.76240, 50.41322, 63.58471, 76.75620],
   frame26: [8.42, 25.73, 40.38, 55.08],
   frame27: [8.42, 23.01, 39.93, 54.58],
   frame28: [8.42, 23.01, 37.59, 54.90],
   frame29: [8.42, 23.01, 37.59, 52.02],
   frame31: [3.82, 21.14, 35.78, 50.44, 65.08, 79.73],
-  frame30: [3.82, 21.14, 35.78, 50.44, 65.08, 79.73],
+  frame30: [8.42, 24.00, 37.18, 50.37, 63.55, 76.73],
   frame32: [8.42, 24.00],
   frame33: [8.42, 21.55]
 };
 const projectNavWidth = {
-  frame8: [14.40, 12.00, 12.00, 12.00, 12.00, 12.00],
-  frame9: [11.95, 14.03, 12.00, 12.00, 12.00, 12.00],
-  frame24:[11.95, 11.93, 14.40, 12.00, 12.00, 12.00],
-  frame25:[11.95, 11.93, 11.81, 14.40, 12.00, 12.00],
+  frame8: [14.46281, 11.98347, 11.98347, 11.98347, 11.98347, 11.98347],
+  frame9: [11.98347, 14.46281, 11.98347, 11.98347, 11.98347, 11.98347],
+  frame24: [11.98347, 11.98347, 11.98347, 14.46281, 11.98347, 11.98347],
+  frame25: [11.98347, 11.98347, 14.46281, 11.98347, 11.98347, 11.98347],
   frame26:[16.00, 13.33, 13.33, 13.33],
   frame27:[13.27, 15.59, 13.33, 13.33],
   frame28:[13.27, 13.26, 16.00, 13.33],
   frame29:[13.27, 13.26, 13.12, 16.00],
   frame31:[16.00, 13.33, 13.33, 13.33, 13.33, 13.33],
-  frame30:[16.00, 13.33, 13.33, 13.33, 13.33, 13.33],
+  frame30:[14.40, 12.00, 12.00, 12.00, 12.00, 12.00],
   frame32:[14.40, 12.00],
   frame33:[11.95, 14.03]
 };
@@ -82,15 +82,29 @@ const contentBoard = document.querySelector('.content-board');
 const projectImageReady = new Map();
 let projectFrameRequest = 0;
 let projectCloseTimer = 0;
-const projectAssetVersion = 'figma-ai-movie-2';
+const projectAssetVersion = 'figma-ui-nav-corrected-2';
 
 function preloadProjectImage(name) {
   if (projectImageReady.has(name)) return projectImageReady.get(name);
   const image = new Image();
-  image.src = `assets/projects/${name}?v=${projectAssetVersion}`;
-  const ready = image.decode
-    ? image.decode().catch(() => new Promise(resolve => image.addEventListener('load', resolve, { once: true })))
-    : new Promise(resolve => image.addEventListener('load', resolve, { once: true }));
+  // Resolve from the load/error events first. Calling decode() immediately
+  // after assigning src is unreliable for large exported Figma PNGs: Chrome
+  // can reject decode after the load event has already fired, leaving a
+  // late-added load listener waiting forever and making thumbnail clicks look
+  // unresponsive. The load event is sufficient here because showProjectFrame
+  // inserts the same URL into the visible canvas after this promise settles.
+  const ready = new Promise(resolve => {
+    let settled = false;
+    const settle = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+    image.addEventListener('load', settle, { once: true });
+    image.addEventListener('error', settle, { once: true });
+    image.src = `assets/projects/${name}?v=${projectAssetVersion}`;
+    if (image.complete) settle();
+  });
   projectImageReady.set(name, ready);
   return ready;
 }
@@ -102,7 +116,7 @@ const projectPreviewImages = {
   internship1: 'frame8-home-bw.png',
   layout: 'frame26-home-bw.png',
   internship2: 'frame31-home-bw.png',
-  brand: 'frame30-home-bw.png',
+  ui: 'frame30-home-bw.png',
   aiMovie: 'frame32-home-bw.png'
 };
 

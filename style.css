@@ -50,7 +50,7 @@ body.project-open { overflow: hidden; }
   position: absolute; z-index: 1; inset: 0; pointer-events: none;
   /* Use the original transparent Figma export directly. This keeps the
      paper/tape silhouette, edge texture, and native Figma shadow intact. */
-  background: url("assets/figma-content-board-nohalo-v8.png") center / auto 100% no-repeat;
+  background: url("assets/figma-content-ui-third.png") center / auto 100% no-repeat;
   filter: none;
 }
 .title {
